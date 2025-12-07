@@ -1,0 +1,91 @@
+@model IEnumerable<FableNest.Models.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<partial name="_Notification" />
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mt-4">Category Management</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i> Create New Category
+        </a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <i class="fas fa-table me-1"></i>
+            Category List
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="categoriesTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Display Order</th>
+                            <th>Month</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.OrderBy(u => u.DisplayOrder))
+                        {
+                            <tr>
+                                <td class="align-middle">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-primary bg-opacity-10 rounded p-2 me-2">
+                                            <i class="fas fa-folder text-primary"></i>
+                                        </div>
+                                        <span class="fw-medium">@item.Name</span>
+                                    </div>
+                                </td>
+                                <td class="align-middle">
+                                    <span class="badge bg-primary">@item.DisplayOrder</span>
+                                </td>
+                                <td class="align-middle">
+                                    @if (item.Month != 0)  // 0 is the default value for an enum
+                                    {
+                                        <span class="badge bg-info text-dark">@item.Month</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit me-1"></i> Edit
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-sm btn-outline-danger ms-1">
+                                            <i class="fas fa-trash-alt me-1"></i> Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#categoriesTable').DataTable({
+                responsive: true,
+                columnDefs: [
+                    { orderable: false, targets: [3] },
+                    { searchable: false, targets: [1, 2, 3] }
+                ],
+                order: [[1, 'asc']] // Sort by DisplayOrder by default
+            });
+        });
+    </script>
+}

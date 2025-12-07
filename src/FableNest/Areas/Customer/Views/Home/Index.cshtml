@@ -1,0 +1,320 @@
+@model IEnumerable<FableNest.Models.Models.Product>
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Hero Section -->
+<section class="hero-section bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">Discover Your Next Favorite Book</h1>
+                <p class="lead mb-4">Explore our vast collection of books across all genres. Find your next adventure today!</p>
+                <a href="#featured-books" class="btn btn-primary btn-lg px-4 me-2">Shop Now</a>
+                <a href="#categories" class="btn btn-outline-secondary btn-lg px-4">Browse Categories</a>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Books Collection" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-5">Shop by Category</h2>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <a href="#" class="text-decoration-none">
+                    <div class="card category-card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-lg bg-soft-primary text-primary rounded-circle mb-3 mx-auto">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h5 class="mb-0">Fiction</h5>
+                            <small class="text-muted">120+ Books</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- Repeat for other categories -->
+            <div class="col-md-3 col-6">
+                <a href="#" class="text-decoration-none">
+                    <div class="card category-card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-lg bg-soft-success text-success rounded-circle mb-3 mx-auto">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h5 class="mb-0">Science</h5>
+                            <small class="text-muted">85+ Books</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="#" class="text-decoration-none">
+                    <div class="card category-card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-lg bg-soft-warning text-warning rounded-circle mb-3 mx-auto">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="mb-0">Business</h5>
+                            <small class="text-muted">65+ Books</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6">
+                <a href="#" class="text-decoration-none">
+                    <div class="card category-card h-100 border-0 shadow-sm hover-shadow transition">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-lg bg-soft-info text-info rounded-circle mb-3 mx-auto">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h5 class="mb-0">Romance</h5>
+                            <small class="text-muted">90+ Books</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Books -->
+<section id="featured-books" class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">Featured Books</h2>
+            <a href="#" class="btn btn-outline-primary">View All</a>
+        </div>
+        
+        <div class="row g-4">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var product in Model.Take(8))
+                {
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="card product-card h-100 border-0 shadow-sm">
+                            <div class="position-relative">
+                                <img src="@product.ImageUrl" alt="@product.Title" class="card-img-top" style="height: 300px; object-fit: cover;">
+                                <div class="card-actions">
+                                    <button class="btn btn-light btn-icon rounded-circle shadow-sm" title="Add to wishlist">
+                                        <i class="far fa-heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <span class="badge bg-soft-primary text-primary">Bestseller</span>
+                                </div>
+                                <h5 class="card-title mb-1">@product.Title</h5>
+                                <p class="text-muted small mb-2">@product.Author</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 text-primary">RS @product.Price</span>
+                                    <a asp-action="Details" asp-route-id="@product.ProductId" 
+                                       class="btn btn-sm btn-outline-primary">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <div class="text-muted">No products available at the moment.</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-5">What Our Readers Say</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-quote-left text-muted me-2"></i>
+                            <p class="mb-0">Amazing collection of books and great customer service. Highly recommended!</p>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/42.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="mb-0">Sarah Johnson</h6>
+                                <small class="text-muted">Book Enthusiast</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Repeat for other testimonials -->
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-quote-left text-muted me-2"></i>
+                            <p class="mb-0">Fast delivery and books in perfect condition. Will definitely shop here again!</p>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="mb-0">Michael Chen</h6>
+                                <small class="text-muted">Avid Reader</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex mb-3">
+                            <i class="fas fa-quote-left text-muted me-2"></i>
+                            <p class="mb-0">The best place to find rare and unique books. Great prices too!</p>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" class="rounded-circle me-3" width="50" height="50" alt="User">
+                            <div>
+                                <h6 class="mb-0">Emily Rodriguez</h6>
+                                <small class="text-muted">Book Collector</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="mb-3">Stay Updated</h2>
+                <p class="mb-4">Subscribe to our newsletter for the latest book releases and exclusive offers.</p>
+                <form class="row g-2 justify-content-center">
+                    <div class="col-md-8">
+                        <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn btn-light btn-lg px-4">Subscribe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="icon-lg bg-soft-primary text-primary rounded-circle mb-3 mx-auto">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h5>Free Shipping</h5>
+                <p class="text-muted mb-0">On all orders over $50</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="icon-lg bg-soft-success text-success rounded-circle mb-3 mx-auto">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h5>Easy Returns</h5>
+                <p class="text-muted mb-0">30-day return policy</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="icon-lg bg-soft-warning text-warning rounded-circle mb-3 mx-auto">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h5>24/7 Support</h5>
+                <p class="text-muted mb-0">Dedicated support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        padding: 5rem 0;
+    }
+    
+    .category-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .product-card {
+        transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .card-actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .product-card:hover .card-actions {
+        opacity: 1;
+    }
+    
+    .icon-lg {
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .bg-soft-primary {
+        background-color: rgba(13, 110, 253, 0.1) !important;
+    }
+    
+    .bg-soft-success {
+        background-color: rgba(25, 135, 84, 0.1) !important;
+    }
+    
+    .bg-soft-warning {
+        background-color: rgba(255, 193, 7, 0.1) !important;
+    }
+    
+    .bg-soft-info {
+        background-color: rgba(13, 202, 240, 0.1) !important;
+    }
+    
+    .hover-shadow {
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .hover-shadow:hover {
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .transition {
+        transition: all 0.3s ease;
+    }
+</style>

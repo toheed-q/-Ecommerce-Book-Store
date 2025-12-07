@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FableNest", "FableNest\FableNest.csproj", "{8DB1BFAD-8ABD-47A0-B993-6279C5DE2D66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FableNest.DataAccess", "FableNest.DataAccess\FableNest.DataAccess.csproj", "{D53336BC-532F-4A81-92A6-D4D1C6BF06C9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FableNest.Models", "FableNest.Models\FableNest.Models.csproj", "{0320D450-0F52-4337-A7BB-CBC2E1C0F8FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FableNest.Utility", "FableNest.Utility\FableNest.Utility.csproj", "{876287AC-B996-471C-9636-855A2F3E1AEC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8DB1BFAD-8ABD-47A0-B993-6279C5DE2D66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8DB1BFAD-8ABD-47A0-B993-6279C5DE2D66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8DB1BFAD-8ABD-47A0-B993-6279C5DE2D66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8DB1BFAD-8ABD-47A0-B993-6279C5DE2D66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D53336BC-532F-4A81-92A6-D4D1C6BF06C9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D53336BC-532F-4A81-92A6-D4D1C6BF06C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D53336BC-532F-4A81-92A6-D4D1C6BF06C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D53336BC-532F-4A81-92A6-D4D1C6BF06C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0320D450-0F52-4337-A7BB-CBC2E1C0F8FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0320D450-0F52-4337-A7BB-CBC2E1C0F8FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0320D450-0F52-4337-A7BB-CBC2E1C0F8FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0320D450-0F52-4337-A7BB-CBC2E1C0F8FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{876287AC-B996-471C-9636-855A2F3E1AEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{876287AC-B996-471C-9636-855A2F3E1AEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{876287AC-B996-471C-9636-855A2F3E1AEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{876287AC-B996-471C-9636-855A2F3E1AEC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {03B57518-6C8D-4197-8F32-1D30482E08DA}
+	EndGlobalSection
+EndGlobal
